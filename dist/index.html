@@ -1,0 +1,344 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>我们的九次约会 · Valentine Express</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081632;color:white;font:14px system-ui;overflow:hidden}canvas,body:after{position:fixed;inset:0;width:100%;height:100%}body:after{content:'';pointer-events:none;background:linear-gradient(#04122b77,transparent 19%,transparent 68%,#04112bec),linear-gradient(100deg,#02163488,transparent 50%);z-index:1}
+header,main,footer,#meter{position:absolute;z-index:2}header,footer,.row,button{display:flex;align-items:center}header,footer{left:5%;right:5%;justify-content:space-between}header{top:5%}.row{gap:10px}b{font:15px Georgia;letter-spacing:4px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}#logo{width:35px;height:35px;color:#b9fbff}button,a{color:inherit;cursor:pointer}button{background:#10294466;backdrop-filter:blur(16px);border:1px solid #d6faff55;border-radius:32px;height:43px;justify-content:center;gap:8px;font:inherit;padding:0 17px}button:hover{background:#79dafa40}.round{width:43px;padding:0}.face{width:30px;height:30px;border-radius:50%;border:1px solid white;display:grid;place-items:center;background:#7392ad center/cover;font-size:21px}.face+.face{margin-left:-14px;background-color:#b77388}#edit{padding-left:6px}
+main{top:20%;left:7%;text-shadow:0 2px 20px #061632;pointer-events:none}.small{font:12px Georgia;letter-spacing:4px;color:#cffaff}h1{font:normal clamp(48px,6.1vw,104px) 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.1em;margin:12px 0}p{line-height:2;letter-spacing:2px;margin:6px 0;font-size:16px}#meter{top:max(51%,calc(20% + 9vw + 95px));left:7%;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:1px;color:#fff4db}#stars{color:#ffdc91;letter-spacing:5px;font-size:19px}
+footer{bottom:5%}nav{display:flex;gap:12px}nav button{height:60px;border-radius:15px;padding:0 23px;gap:13px;letter-spacing:1px}nav svg{width:29px;height:29px}nav .on{background:#e2faff;color:#0b3550;box-shadow:0 0 30px #77deff55}#time{font:italic 20px Georgia;letter-spacing:2px}.line{width:10vw;background:#ffffff55;height:2px}.line div{height:100%;background:#c2ffff;box-shadow:0 0 9px cyan}dialog{border:1px solid #cdfaff77;border-radius:22px;background:#0d2445eb;color:white;padding:32px;text-align:center;width:min(410px,92vw);backdrop-filter:blur(22px)}dialog::backdrop{background:#06153166}dialog button{margin:16px auto}dialog .row{justify-content:center}dialog .face{width:78px;height:78px;font-size:48px;margin:12px auto;cursor:pointer}textarea{display:block;width:100%;resize:none;background:#071e36;color:white;border:1px solid #ffffff44;padding:12px;border-radius:10px;font:15px/1.8 system-ui;margin-top:20px}a{font-size:12px;color:#cdfaff}#words{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:750px){b{font-size:11px;letter-spacing:2px}#logo{width:25px}#full,#edit span,.progress{display:none}header{top:3%}main{top:13%;left:6%}h1{font-size:44px;margin:7px 0}p{font-size:13px}.small{font-size:10px}#meter{top:auto;bottom:15%;left:50%;transform:translateX(-50%);white-space:nowrap}nav{width:100%;gap:6px}nav button{flex:1;padding:0;gap:4px;font-size:12px;height:50px}nav svg{width:21px}footer{bottom:4%}#edit{padding-right:7px}}
+@media(max-height:570px){header{top:3%}main{top:22%}h1{font-size:34px;margin:3px 0}#meter{top:57%;left:7%;bottom:auto;transform:none}nav button{height:41px}footer{bottom:3%}}
+
+body:after{background:linear-gradient(180deg,#100b28a6,transparent 36%,transparent 60%,#140d2ce8),linear-gradient(110deg,#11082f83,transparent 55%)}
+header{top:4%;left:4%;right:4%}b{letter-spacing:3px}button{background:#21183477;border-color:#fff6;transition:.18s}button:hover{background:#633853b0}main{top:18%;left:6%;max-width:90%;text-shadow:0 2px 10px #21133888}h1{font-size:clamp(36px,5vw,86px);font-weight:600;letter-spacing:.06em;margin:10px 0}.small{color:#fff3da}footer{left:4%;right:4%;bottom:4%;gap:12px}#actions{display:flex;gap:8px;justify-content:center}#actions button,.primary{background:#ffe5df;color:#55203a;border:0;font-weight:600;box-shadow:0 3px 22px #4e0c3238}#actions .lit,.primary:hover{background:#ff7192;color:white;box-shadow:0 0 22px #ff8c9a}#hint{position:absolute;bottom:calc(100% + 15px);width:100%;text-align:center;letter-spacing:1px;text-shadow:0 1px 5px #000;pointer-events:none}#route{min-width:145px}#right{min-width:145px;justify-content:flex-end}#count{color:#ffd4d9}dialog{background:#251835ed;border:1px solid #ffd4d955;max-height:92dvh}#atlas{width:min(820px,96vw);padding:24px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#grid button{height:clamp(80px,16vh,155px);background-size:cover;background-position:center;border-radius:14px;align-items:end;justify-content:start;padding:12px;text-shadow:0 1px 5px #000}#grid button:hover,#grid .active{border:2px solid #ffc7d4}dialog button{margin:0}dialog h2{margin:10px 0 18px}dialog .primary{margin:16px auto}#atlas .row{justify-content:space-between}#settings .row{gap:25px}#settings small{display:block;color:#ffddcc}#settings button{margin:14px auto}#stamp{color:#ffb1bc;font:36px Georgia}a{color:#ffdfdd}button:active{transform:scale(.94)}#letter p{white-space:pre-wrap}#play{min-width:88px}#brand{color:#ffced8;font-size:30px}
+@media(max-width:750px){#edit span,#full,#again,b{display:none}header{top:3%}main{top:14%}h1{font-size:36px}footer{flex-wrap:wrap;bottom:3%;gap:9px}#actions{order:-1;width:100%}#actions button{min-width:110px}#hint{font-size:12px;bottom:calc(100% + 9px)}button{height:39px;font-size:13px;padding:0 12px}#atlas{padding:14px}#grid{gap:6px}#grid button{padding:7px;font-size:12px;height:13vh}#route,#right{min-width:0}#brand{font-size:23px}#play{min-width:70px}#edit{padding-left:6px}}
+@media(max-height:550px){main{top:18%}h1{font-size:28px;margin:2px 0}main p{display:none}footer{flex-wrap:nowrap}#actions{width:auto;order:0}#actions button{min-width:0}#grid button{height:75px}}
+@media(min-width:751px){#actions button:before{content:'A';padding:2px 6px;border:1px solid currentColor;border-radius:6px;font-size:11px}#actions #other:before{content:'L'}}
+@media(max-width:750px){#again{display:flex}#hint{font-weight:500}#edit{display:flex}}
+#full[hidden]{display:none}
+#album{padding:10px;width:min(890px,95vw);background:#20152aea}
+#memory{display:block;width:100%;max-height:62dvh;object-fit:contain;border-radius:14px}
+#album .row{justify-content:center}#album button{margin:5px}
+#grid button{background-position:center top;background-size:cover}
+#actions button{min-width:132px}
+#hint{padding:6px;line-height:1.55;text-shadow:0 1px 5px #111,0 1px 12px #100729}
+#verse{max-width:23em}
+@media(max-width:750px){#actions button{min-width:105px}#verse{max-width:80vw}#hint{font-size:12px}#album p{letter-spacing:0}}
+@media(max-height:500px){#memory{max-height:49dvh}#actions button{min-width:0}}
+</style><canvas></canvas>
+<header><div class="row"><span id="brand">♡</span><b>VALENTINE EXPRESS</b></div><div class="row"><button id="play">自动游览</button><button id="edit" aria-label="定制头像与情书"><i class="face">👦🏻</i><i class="face">👩🏻</i><span>定制情书</span></button><button class="round" id="pause" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button><button class="round" id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div></header>
+
+<main><div class="small" id="chapter"></div><h1 id="title"></h1><p id="verse"></p></main>
+<footer><div id="hint"></div><button id="route">☷　约会地图 <span id="count"></span></button><div id="actions"><button id="left"></button><button id="other"></button></div><div class="row" id="right"><button id="again" class="round" aria-label="重玩">↻</button><button id="skip">下一站　→</button></div></footer>
+<dialog id="atlas"><div class="row"><h2>我们的九次约会</h2><button class="round" id="closeMap">×</button></div><div id="grid"></div><button class="primary" id="read">♡　拆开情书</button></dialog>
+<dialog id="settings"><h2>我们的情人节</h2><div class="row"><label>我<i class="face">👦🏻</i><input type="file" accept="image/*" hidden></label>♡<label>她<i class="face">👩🏻</i><input type="file" accept="image/*" hidden></label></div>默认使用 Q 版人物。点击头像可换成本地照片。<button id="resetFace">恢复 Q 版</button><textarea rows="4" maxlength="118">想和你坐第一排过山车，
+也想和你做每一顿晚饭。
+下一站去哪儿都好，只要是你。
+情人节快乐，宝贝。</textarea>
+<button id="done" class="primary">保存并继续</button><button id="exportBtn">导出专属离线网页</button><small>导出的文件包含头像和情书，只分享给信任的人。</small></dialog>
+<dialog id="album"><img id="memory"><p id="caption"></p><div class="row"><button id="stay">停留欣赏</button><button class="primary" id="onward">下一站 →</button></div></dialog>
+<dialog id="letter"><div id="stamp">♡</div><div class="small">02 / 14　·　FOR YOU</div><h2 id="heading"></h2><p id="words"></p><button id="next" class="primary"></button><button id="back" style="margin:auto">返回旅程</button></dialog>
+<script id="data" type="application/json">{}</script><script>
+// 配置及初始化
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),bg=new Image,photos=[],faces=document.querySelectorAll('.face')
+const list=[
+['心跳过山车','尖叫的时候，记得握紧我的手。','park','一起举手','心跳加速','迎着风，我们把喜欢喊得好大声。'],
+['星光双人桥','你点亮一端，我从另一端走向你。','winter','左边点灯','右边搭桥','这座桥，一人一半，刚好通向彼此。'],
+['宫保鸡丁制作','想和你一起走遍世界，也想和你一起做好每一顿饭。','home','切鸡丁','调酱汁','想和你一起走遍世界，也想和你一起做好每一顿饭。'],
+['雪地羽毛球','今天不计输赢，只数我们来回多少次。','court','左侧挥拍','右侧挥拍','有你的每一次接球，我都舍不得让它落地。'],
+['波尔图日落','沿着杜罗河，把黄昏慢慢划完。','porto','一起划桨','放飞爱心','在路易一世大桥下，晚霞替我们拍了张合照。'],
+['科隆之夜','莱茵河畔，许一个两个人的愿望。','koln','挂同心锁','放烟花','把愿望留在霍亨索伦桥，把今晚带回家。'],
+['极光雪橇','这一程，想和你追着极光去看雪。','winter','追星','送你一颗心','雪橇跑得很快，还好你就在身旁。'],
+['并肩滑雪','雪地上，两道足迹慢慢靠近。','winter','追星','送你一颗心','绕了好大一个弯，我们还是滑到了一起。'],
+['云端热气球','飞过云海，去摘一颗星送给你。','winter','追星','送你一颗心','绕过九个地方，最想停在你身边。']]
+const pics={},saved=JSON.parse($('#data').textContent),original='<!doctype html>'+document.documentElement.outerHTML
+// 所有资源均为本地文件。离线打包时替换为内嵌数据。
+const assets = {
+  "boy": "boy.webp",
+  "card1": "card1.webp",
+  "card2": "card2.webp",
+  "card3": "card3.webp",
+  "card4": "card4.webp",
+  "card5": "card5.webp",
+  "card6": "card6.webp",
+  "card7": "card7.webp",
+  "card8": "card8.webp",
+  "card9": "card9.webp",
+  "court": "court.webp",
+  "girl": "girl.webp",
+  "home": "home.webp",
+  "koln": "koln.webp",
+  "park": "park.webp",
+  "porto": "porto.webp",
+  "winter": "winter.webp"
+}
+for (const [key,url] of Object.entries(assets)) {
+  pics[key]=new Image()
+  pics[key].src=url
+}
+function defaultFaces(){
+ for(let j=0;j<4;j++){
+  const img=j%2?pics.girl:pics.boy
+  faces[j].textContent=''
+  Object.assign(faces[j].style,{backgroundImage:'url('+img.src+')',backgroundPosition:'center top',backgroundSize:'118% auto'})
+ }
+}
+defaultFaces()
+let W,H,t,m,last=0,stop=false,n,auto=true,score,phase,beat,boost,raised,flash,notice,got,targets,fx,doneSet=new Set,elapsed
+const ui=id=>document.getElementById(id),keys=[ui('left'),ui('other')],modal=()=>document.querySelector('dialog[open]')
+function resize(){W=innerWidth;H=innerHeight;let d=Math.min(devicePixelRatio,2);c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}
+onresize=resize;resize()
+function icon(){pause.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(stop?'M7 4L20 12 7 20Z':'M8 5v14M16 5v14')+'" stroke-width="3"/></svg>';pause.ariaLabel=stop?'继续':'暂停'}
+pause.onclick=()=>{stop=!stop;icon()};
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+if(!document.fullscreenEnabled)full.hidden=true
+
+function avatar(i,url){let p=new Image;p.onload=()=>{photos[i]=p;for(let j of [i,i+2]){faces[j].textContent='';faces[j].style.backgroundSize='cover';faces[j].style.backgroundPosition='center';faces[j].style.backgroundImage='url('+url+')'}};p.src=url}
+if(saved.msg!=null)$('textarea').value=saved.msg
+saved.photos?.forEach((a,i)=>a&&avatar(i,a))
+document.querySelectorAll('input').forEach((el,i)=>el.onchange=async()=>{if(!el.files.length)return;let p=await createImageBitmap(el.files[0]),a=Math.min(p.width,p.height),cv=document.createElement('canvas');cv.width=cv.height=300;cv.getContext('2d').drawImage(p,(p.width-a)/2,(p.height-a)/2,a,a,0,0,300,300);avatar(i,cv.toDataURL('image/jpeg',.9));p.close()})
+resetFace.onclick=()=>{photos.length=0;defaultFaces()}
+edit.onclick=()=>settings.showModal();done.onclick=()=>settings.close()
+exportBtn.onclick=async()=>{let html=original;for(let key in pics){let url=pics[key].src;if(!url.startsWith('data:')){let blob=await(await fetch(url)).blob();let data=await new Promise(resolve=>{let reader=new FileReader;reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)});html=html.replace(key+'.webp',data)}}
+let msg=JSON.stringify({photos:photos.map(p=>p?.src),msg:$('textarea').value}).replaceAll('<','\\u003c')
+html=html.replace(/(<script id="data"[^>]*>).*?(<\/script>)/s,(_,a,b)=>a+msg+b)
+let a=document.createElement('a');a.download='our-valentine.html';a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const {sin,cos,PI}=Math
+function oval(x,y,a,b,color){g.beginPath();g.ellipse(x,y,a,b,0,0,PI*2);g.fillStyle=color;g.fill()}
+function path(d,col,w=0){let p=new Path2D(d);g.fillStyle=g.strokeStyle=col;g.lineWidth=w;w?g.stroke(p):g.fill(p)}
+function grad(y,a,b,h){let v=g.createLinearGradient(0,y,0,y+h);v.addColorStop(0,a);v.addColorStop(1,b);return v}
+// 独立的透明角色，以脚底为锚点。坐下时遮住下半身。
+function figure(i,x,y,h,seated=false,tilt=0) {
+ const img=i?pics.girl:pics.boy
+ if(!img.naturalWidth)return
+ local(x,y,1,()=>{
+  const width=h*img.naturalWidth/img.naturalHeight
+  const dx=i?width*.40:width*.52
+  if(seated){g.beginPath();g.rect(-width,-h,width*2,h*.67);g.clip()}
+  g.drawImage(img,-dx,-h,width,h)
+  if(photos[i]){
+   g.save()
+   const r=h*.134, p=photos[i]
+   oval(0,-h*.756,r,r,'#fff')
+   g.clip();g.drawImage(p,-r,-h*.756-r,r*2,r*2)
+   g.restore()
+  }
+  if(n===2){
+   path('M-21 -69L21 -69L28 -26H-28Z','#ffe3cc')
+   heart(0,-53,8)
+  }
+ },tilt)
+}
+function rider(i,x,y){
+ if(m===1){
+  for(let j of [-1,1]){
+   line(x+15*j-25,y+46,x+j*15+21,y+46,i?'#ff5584':'#48afff',7)
+   line(x+27*j,y-6,x+49*j,y+43,'#fff',3)
+  }
+  figure(i,x,y+44,154,false,.14*sin(t*3+i))
+ }else figure(i,x,y+61,151,true,.035*sin(t*4+i))
+}
+function couple(x,y,s){
+g.save();g.translate(x,y);g.scale(s,s);g.lineCap='round'
+if(m!==2){oval(0,48,112,11,'#081d4855')
+for(let k=0;k<55;k++){let a=(t*1.6+k*.179)%1;oval(-68-a*130,46-sin(a*PI)*((k*13)%42),2,2,'rgba(226,251,255,'+(1-a)+')')}}
+if(m===2){
+for(let j of [-1,1])path('M'+j*46+' 20L'+j*94+' -161','#ffd18a',3)
+for(let i=5;i>0;i--)oval(0,-199,i*25,103,grad(-302,i%2?'#ffbeb3':'#fff4c9',i%2?'#bf2954':'#f09845',197))
+path('M-39 -229C-39 -267 0 -255 0 -236C0 -255 39 -267 39 -229Q39 -210 0 -181Q-39 -210 -39 -229','#fff6da')
+oval(0,-99,32,7,'#ffdd8f')}
+for(let i=0;i<2;i++)rider(i,(i?1:-1)*(m===1?76+20*sin(t*2):36),m===1?sin(t*5+i)*5:0)
+if(m===0){
+path('M-63 30l-9 15M47 29l8 16M-101 45H85Q111 46 106 23Q98 15 94 27','#ffdf92',6)
+let d='M-88 -10Q-69 -8 -63 6H51Q78 6 84 -13Q98 -10 88 8L71 32H-71Z'
+path(d,grad(-10,'#fa6156','#8c0c36',43));path(d,'#ffda82',3);path('M-62 19H60','#ffbf62',2)}
+if(m===2){path('M-55 5H55L44 62H-44Z',grad(0,'#ffbb67','#75304a',60));path('M-55 6H55','#ffdf94',8)}
+if(m!==1){g.font='24px serif';g.fillStyle='#fff0ce';g.fillText('♥',-10,m===0?28:41)}
+g.restore()}
+function glow(x,y,r,color){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,'transparent');oval(x,y,r,r,a)}
+let ride=0;const goals=[5,6,6,6,5,4,3,3,3]
+function start(i){
+ ride=0;n=i%9;m=n-6;t=elapsed=score=phase=boost=raised=flash=0;beat=1.5;notice='';got=[];targets=[];fx=[];stop=false;icon()
+ ui('title').textContent=list[n][0];verse.textContent=list[n][1];chapter.textContent='02 / 14　♡　DATE 0'+(n+1)
+ keys.forEach((v,k)=>v.textContent=list[n][3+k]);update()
+}
+function update(){ui('count').textContent=doneSet.size+'/9';play.textContent=auto?'自动游览':'手动游玩';play.title=auto?'切换到手动游玩':'切换到自动游览'}
+play.onclick=()=>{auto=!auto;start(n)}
+again.onclick=()=>start(n);skip.onclick=()=>start(n+1)
+route.onclick=()=>{grid.replaceChildren();list.forEach(([name,,k],i)=>{let b=document.createElement('button');b.style.backgroundImage='linear-gradient(transparent,#120929cc),url('+pics['card'+(i+1)].src+')';b.textContent=(doneSet.has(i)?'♥ ':'0'+(i+1)+' ')+name;b.className=n===i?'active':'';b.onclick=()=>{atlas.close();start(i)};grid.append(b)});atlas.showModal()}
+closeMap.onclick=()=>atlas.close()
+function showLetter(final){heading.textContent=final?'写给最爱的你':list[n][0]+'　✓';words.textContent=final?$('textarea').value:list[n][5];next.textContent=final?'从头再看':n===8?'拆开情书 ♡':'下一站　→';next.onclick=()=>{letter.close();if(!final&&n===8)showLetter(true);else start(final?0:n+1)};letter.showModal()}
+read.onclick=()=>{atlas.close();showLetter(true)}
+back.onclick=()=>letter.close()
+const want=()=>n===3?1-score%2:score%2
+function burst(x,y,fire=false){for(let j=0;j<28;j++){let a=j*2.4,r=(fire?140:65)*(1+j%3*.25);fx.push({x,y,vx:r*sin(a),vy:r*cos(a),life:1.35,fire,j})}}
+// A 和 L 分别对应两位玩家，自动模式复用同一判定。
+function act(k,manual=true){
+ if(modal()||score>=goals[n])return
+ if(manual){auto=false;stop=false;icon();update()}
+ let ok=true;notice=''
+ if(n===0){if(raised>0&&!k&&phase%3.2<1)return;if(k){boost=1.7;burst(W*.48,H*.55);return}raised=.9;ok=phase%3.2>1.92&&phase%3.2<2.98;notice='等爱心靠近再举手'}
+ else if(n===3){ok=k===want()&&phase>=1.15;notice='等球靠近亮起的一侧再挥拍'}
+ else if(n>=6){if(k===1){burst(W*.5,H*.55);return}let i=k>=2?k-2:[0,1,2].find(i=>!got[i]);if(got[i])return;got[i]=true;let pos=targets[i];if(pos)burst(...pos)}
+ else {ok=k===want();notice='先点亮起的按钮，再换另一位'}
+ if(!ok){flash=t+.7;return}
+ score++;if(n===0)phase=phase-phase%3.2+3.2
+ if(n===3)phase=0
+ if(n===5&&k===1){burst(W*.68,H*.28,true);burst(W*.4,H*.32,true)}
+ else burst(W*(n===3?(k?.78:.22):.51),H*.54)
+ notice=['接住了！','配合成功','好香呀','好球！','晚风刚好','愿望已收好','星光 +1','星光 +1','星光 +1'][n];flash=t+.7
+ if(score===goals[n]){doneSet.add(n);elapsed=t;update()}
+}
+keys.forEach((v,i)=>v.onclick=()=>act(i))
+onkeydown=e=>{if(modal()||e.repeat)return;let k=['a','l'].indexOf(e.key.toLowerCase());if(k>=0)act(k)}
+c.onclick=e=>{if(n>=6){let i=targets.findIndex(([x,y],j)=>!got[j]&&Math.hypot(x-e.clientX,y-e.clientY)<40);if(i>=0)act(2+i)}}
+function heart(x,y,r,col='#ff5379'){g.save();g.translate(x,y);g.scale(r/20,r/20);path('M0 18C-44 -9 -12 -30 0 -12C12 -30 44 -9 0 18',col);g.restore()}
+function line(x,y,a,b,col,w){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+function local(x,y,s,fn,rot=0){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);fn();g.restore()}
+function people(){for(let i=0;i<2;i++)rider(i,i?36:-36,2*sin(t*4+i))}
+function stand(i,x,y,s){
+ const jump=n===3&&phase<.42&&i!==want()?26*sin(phase/.42*PI):0
+ figure(i,x,y+(49-jump)*s,162*s,false,.04*sin(t*3+i))
+}
+// 九站实时绘制
+function draw(s){
+ let y=H*.65,x=W*.5
+ if(n===0){
+ let cy=a=>H*(.61+.085*sin(a*7/W+ride*1.9635-2)+.028*cos(a*14/W+ride*3.927)),track=a=>cy(a)+46*s
+ for(let j=0;j<W+100;j+=80){let a=j-ride*W*.28%80;line(a,track(a),a,H,'#551c47',7);line(a,track(a),a+80,H,'#933756',5)}
+ for(let [w,col] of [[17,'#72203c'],[9,'#ff7381'],[3,'#ffddac']]){g.beginPath();for(let i=0;i<=W+5;i+=4)g.lineTo(i,track(i));g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+ let u=phase%3.2,a=x+(2.44-u)*W*.23,b=cy(a)-124*s
+ glow(a,b,42,'#ffdea6');heart(a,b,23,'#ff3158')
+ local(x,cy(x),s,()=>{people()
+ if(raised>0)for(let j of [-1,1]){line(j*54,-6,j*83,-61,j<0?'#222549':'#37253b',14);oval(j*83,-61,9,10,'#ffd3b3')}
+ for(let j of [-49,49]){oval(j,36,13,13,'#392445');oval(j,36,6,6,'#ffc598')}
+ path('M-91 -5L-80 32H68Q89 25 94 -12Q28 1 -91 -5',grad(-10,'#ff8777','#ac103b',45));path('M-89 -5Q25 2 93 -12','#ffce82',5);heart(0,14,13,'#fff1c8')
+ },Math.atan((cy(x+3)-cy(x-3))/6))
+ }else if(n===1){
+ let w=W*.105,h=H*.72
+ for(let j=-3;j<=3;j++){let lit=Math.abs(j)>=3-Math.floor(score/2);let a=x+j*w
+ line(a-w*.49,h,a+w*.49,h,lit?'#fff5b4':'#68729a',12);if(lit)glow(a,h,38,'#ffd88299')}
+ for(let i=0;i<2;i++){let a=x+(i?1:-1)*Math.max(33*s,w*(3-Math.floor((score+1-i)/2)));stand(i,a,h-50*s,s)}
+ if(score%2||score===6){glow(x,y-80*s,68,'#ffe686');heart(x,y-80*s,20)}
+ }else if(n===2){
+ // 两人轮流备菜、炒制、装盘
+ local(x,H*.655,s,()=>{
+  for(let i=0;i<2;i++)rider(i,i?88:-88,-36+4*sin(3*t+i))
+  oval(0,39,164,26,'#32152888')
+  if(score<2){
+   g.fillStyle='#be7848';g.fillRect(-127,-11,254,55)
+   g.fillStyle='#edb77d';g.fillRect(-127,-16,254,53)
+   for(let j=0;j<12;j++){
+    let a=-97+j%4*22,b=-4+Math.floor(j/4)*14
+    g.fillStyle='#d77662';g.fillRect(a,b,20,13)
+    g.fillStyle='#ffc0a5';g.fillRect(a,b,19,10)
+   }
+   if(!score)local(-67+18*sin(t*3),-30+12*sin(t*12),1,()=>{
+    line(-32,-12,-67,-28,'#432131',10)
+    path('M-34 -20H35V9H-34Z',grad(-20,'#aab7bf','#fff',28))
+   })
+   oval(58,8,47,19,'#fff3d4');oval(58,8,41,14,'#862911')
+   if(score)line(58+16*cos(t*5),7,106,-50,'#ce8347',7)
+  }else{
+   let plated=score===6
+   if(!plated){
+    glow(0,36,85,'#ff912288')
+    for(let i=-5;i<=5;i++)oval(i*12,43+3*cos(i+t*20),6,9,'#66cfff')
+    line(-94,5,-168,-36,'#653825',14)
+    path('M-117 0Q-93 99 104 25L117 0Z','#242335')
+   }
+   oval(0,4,126,37,plated?'#ffeaca':'#84828d')
+   oval(0,4,119,33,plated?'#fffef2':'#282239')
+   for(let j=0;j<66;j++){
+    let a=sin(j*26)*Math.sqrt(j)*12,b=cos(j*26)*Math.sqrt(j)*2.8
+    if(!plated)b-=Math.max(0,sin(t*6+j*.27))**6*24
+    local(a,b,1,()=>{
+     if(j%5===0)oval(0,0,14,4,'#c12115')
+     else if(j%6===0)oval(0,0,10,4,'#8dc848')
+     else if(score>=3)path('M-10 -6L6 -8L11 5L-6 8Z',grad(-7,score>=4?'#ffa72f':'#ffd893',score>=4?'#982607':'#b86233',15))
+     if(score>=5&&j%3===0)oval(3,-7,7,4,'#ffd56a')
+    },j)
+   }
+   if(!plated){
+    let a=-45+32*sin(t*5)
+    line(-116,-81,a,5,'#cbd4df',8);oval(a,2,19,9,'#b3bcca')
+    if(score===4)for(let j=0;j<7;j++)oval(75-j*4,-65+((t*90+j*9)%62),6,4,'#ffa52d')
+    for(let j=0;j<8;j++){let v=(t*.63+j*.123)%1;oval(63*sin(j)+8*sin(t*5+j),-12-v*78,5+v*9,8+v*9,'rgba(255,255,255,'+.15*(1-v)+')')}
+   }else heart(0,-54,23)
+  }
+ })
+ }else if(n===3){
+ let h=H*.71,w=W*.27
+ for(let i of [0,1]){let j=i?1:-1,a=x+j*w;stand(i,a,h-48*s,s*.84)
+ local(a,h-45*s,s*.85,()=>{if(i)g.scale(-1,1);line(20,0,66,-41,'#382448',6);oval(71,-49,17,25,'#ff7889');oval(71,-49,13,21,'#e1faffdd')},(i?1:-1)*(phase<.28&&i!==want()?.5:0))}
+ for(let i=0;i<=8;i++)line(x-13*s,h-i*9*s,x+13*s,h-i*9*s,'#ffffffaa',2)
+ line(x,h,x,h-80*s,'#fff',5)
+ let a=Math.min(phase/1.65,1),bx=x+(2*a-1)*(w-45*s)*(want()?1:-1),by=h-87*s-H*.19*sin(a*PI)
+ glow(bx,by,24,'#ffb648');oval(bx,by,8,8,'white');oval(bx,by+5,5,5,'#ffb43b')
+ }else if(n===4){
+ local(W*(.32+score*.066+.036*sin(t))+20*s,H*.69+4*sin(3*t),s,()=>{people();path('M-133 -5Q-98 92 109 32L148 -17Q57 11 -133 -5','#732f27');path('M-133 -5Q60 11 148 -17','#ffd788',6);line(-28,0,-80+40*sin(4*t),64,'#c5814e',9);heart(12,21,15)},sin(t*3)*.035)
+ }else if(n===5){
+ let h=H*.72
+ for(let i=0;i<W;i+=48)line(i,h,i,H,'#221b37',6)
+ line(0,h,W,h,'#ffcb8c',8)
+ for(let i=0;i<2;i++)stand(i,x+(i?1:-1)*48*s,h-50*s,s)
+ for(let j=0;j<Math.ceil(score/2);j++){let a=x+(j?1:-1)*24;oval(a,h,12,18,'#ffbd50');oval(a,h,8,13,'#302137');heart(a,h+14,21)}
+ }else{
+ couple(W*(.5+.13*sin(t*(m===1?.7:.38))),H*(m===2?.69:.66)+sin(t*3)*6,s*(m===2?.82:1.08))
+ targets=[.21,.5,.79].map((x,i)=>[W*x,H*[.52,.38,.49][i]+9*sin(t+i)])
+ targets.forEach(([x,y],i)=>{if(!got[i]){glow(x,y,40,'#ffba3d');local(x,y,1,()=>path('M0 -23Q3 -3 17 0Q3 3 0 23Q-3 3 -17 0Q-3 -3 0 -23','#fff5a9'))}})
+ }}
+// 纪念卡。自动模式停留四秒，手动模式等待点击。
+let cardTimer=0
+function postcard(){
+  memory.src=pics['card'+(n+1)].src
+  memory.alt=list[n][0]
+  caption.textContent=list[n][5]
+  onward.textContent=n===8?'拆开情书 ♡':'下一站 →'
+  cardTimer=auto?4:Infinity
+  album.showModal()
+}
+onward.onclick=()=>{
+ album.close()
+ if(n===8)showLetter(true)
+ else start(n+1)
+}
+stay.onclick=()=>{cardTimer=Infinity;stay.textContent='已停留 ♡'}
+album.onclose=()=>{stay.textContent='停留欣赏'}
+album.oncancel=()=>{cardTimer=Infinity}
+function frameTick(now){
+ if(album.open && !document.hidden){
+  cardTimer-=Math.min(.06,(now-last)/1000)
+  if(cardTimer<=0)onward.onclick()
+ }
+}
+function frame(now){
+ frameTick(now)
+ let dt=Math.min(.06,(now-last)/1000);last=now
+ let pic=pics[list[n][2]],ended=score===goals[n]
+ if(!document.hidden&&!stop&&!modal()&&pic.naturalWidth&&pics.boy.naturalWidth&&pics.girl.naturalWidth){
+ t+=dt;boost-=dt;raised-=dt
+ if(!ended){
+ ride+=dt*(boost>0?1.55:1);phase+=dt*(boost>0?1.55:1)
+ if(n===3&&phase>2.05){phase=0;notice='再发一球！';flash=t+.55}
+ if(auto){
+ if(n===0&&phase%3.2>=2.38)act(0,false)
+ else if(n===3&&phase>=1.56)act(want(),false)
+ else if(n!==0&&n!==3&&t>=beat){act(n>=6?0:want(),false);beat=t+(n>=6?3:2)}
+ }
+ }else if(t-elapsed>1.3){elapsed=Infinity;postcard()}
+ }
+ let s=Math.min(W/444,H/740,1.45),bh=Math.max(H,W/(pic.naturalWidth/pic.naturalHeight||1.78)),bw=bh*(pic.naturalWidth/pic.naturalHeight||1.78)
+ g.fillStyle='#201333';g.fillRect(0,0,W,H)
+ if(pic.naturalWidth)g.drawImage(pic,(W-bw)*((n===4?.56:.61)+.055*sin(t*.23)),(H-bh)*.54,bw,bh)
+ g.lineCap='round';draw(s)
+ for(let i=0;i<80;i++){let x=(i*371.5+W+sin(t+i)*13)%W,y=(i*831+t*(7+i%29))%H
+ if(i%8===0&&n<6)heart(x,y,4+i%6,'#ffd7dcaa');else oval(x,y,1+i%3*.45,1+i%3*.45,'#fff7ddaa')}
+ fx=fx.filter(p=>p.life>0);for(let p of fx){if(!stop&&!modal()){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*91}
+ g.globalAlpha=Math.max(0,Math.min(p.life,1));let col=['#ff789a','#fff3bf','#ffcc5e'][p.j%3];if(p.fire)line(p.x,p.y,p.x-p.vx*.12,p.y-p.vy*.12,col,3);else heart(p.x,p.y,5,col);g.globalAlpha=1}
+ let cue=phase%3.2>1.92&&phase%3.2<2.98
+ let prompts=['爱心到头顶时举手','轮流点灯和搭桥','轮流下厨，点亮的步骤先做','球靠近时轮流接球','划一段船，送一颗心','同心锁与烟花交替点亮','点亮三颗星','点亮三颗星','点亮三颗星']
+ if(n===2){let recipe=['切鸡丁','调酱汁','爆香椒料','翻炒入味','加花生','一起装盘'];keys.forEach((v,i)=>v.textContent=recipe[Math.min(4,score-score%2)+i])}
+ keys.forEach((v,i)=>{v.classList.toggle('lit',!ended&&(n===0?!i&&cue:n>=6?!i:i===want()&&(n!==3||phase>=1.15)));v.disabled=ended})
+ hint.textContent=ended?'♥　'+list[n][5]:stop?'已暂停':(auto?'点按钮接手　·　':'')+(flash>t?notice:prompts[n])+'　'+score+' / '+goals[n]
+ requestAnimationFrame(frame)}
+start(0);requestAnimationFrame(frame)
+</script></html>
